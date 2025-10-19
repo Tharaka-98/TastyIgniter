@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.2 on darwin)" generated="2025-10-08T01:07:29.090051" rpa="false" schemaversion="5">
+<suite id="s1" name="08 Order Status Automation" source="/Users/avishka/My/Tharaka/TastyIgniter/testing/robot-automation-test/tests/08_order_status_automation.robot">
+<test id="s1-t1" name="Automated Order Status Update - Pending to Confirmed" line="16">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:29.168831" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:29.168723" elapsed="1.905605"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:31.074650" elapsed="0.368512"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:31.444856" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:31.444835" elapsed="0.000049">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:31.444943" elapsed="0.000010"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:31.443372" elapsed="0.001633">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:31.445058" elapsed="0.000012"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:31.445102" elapsed="0.000008"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:29.168401" elapsed="2.276736">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:31.445233" elapsed="0.069768"/>
+</kw>
+<doc>Test automated order status update from pending to confirmed</doc>
+<tag>automation</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:29.168058" elapsed="2.347003">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t2" name="Automated Order Status Update - Confirmed to Preparing" line="40">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:31.515705" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:31.515587" elapsed="1.191291"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:32.707271" elapsed="0.369419"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:33.078344" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:33.078319" elapsed="0.000051">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:33.078424" elapsed="0.000011"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:33.076870" elapsed="0.001610">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:33.078528" elapsed="0.000010"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:33.078572" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:31.515473" elapsed="1.563131">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:33.078695" elapsed="0.065878"/>
+</kw>
+<doc>Test automated order status update from confirmed to preparing</doc>
+<tag>automation</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:31.515256" elapsed="1.629384">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t3" name="Automated Order Status Update - Preparing to Ready" line="61">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:33.145259" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:33.145152" elapsed="1.242565"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:34.388004" elapsed="0.366792"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:34.756539" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:34.756497" elapsed="0.000074">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:34.756644" elapsed="0.000010"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:34.754960" elapsed="0.001746">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:34.756765" elapsed="0.000012"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:34.756811" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:33.145032" elapsed="1.611812">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:34.756940" elapsed="0.065951"/>
+</kw>
+<doc>Test automated order status update from preparing to ready</doc>
+<tag>automation</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:33.144829" elapsed="1.678151">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t4" name="Automated Order Status Update - Ready to Out for Delivery" line="82">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:34.823642" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:34.823529" elapsed="1.158188"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:35.981987" elapsed="0.374768"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:36.358857" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:36.358831" elapsed="0.000052">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:36.358944" elapsed="0.000010"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:36.356974" elapsed="0.002026">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:36.359053" elapsed="0.000011"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:36.359097" elapsed="0.000008"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:34.823406" elapsed="1.535724">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:36.359210" elapsed="0.067914"/>
+</kw>
+<doc>Test automated order status update from ready to out for delivery</doc>
+<tag>automation</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:34.823191" elapsed="1.603987">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t5" name="Automated Order Status Update - Out for Delivery to Delivered" line="103">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:36.427763" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:36.427658" elapsed="2.320865"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:38.748820" elapsed="0.373959"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:39.124919" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:39.124877" elapsed="0.000075">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:39.125024" elapsed="0.000011"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:39.122998" elapsed="0.002093">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:39.125157" elapsed="0.000012"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:39.125205" elapsed="0.000008"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:36.427543" elapsed="2.697699">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:39.125339" elapsed="0.068716"/>
+</kw>
+<doc>Test automated order status update from out for delivery to delivered</doc>
+<tag>automation</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:36.427332" elapsed="2.766774">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t6" name="Bulk Order Status Automation" line="124">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:39.194692" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:39.194588" elapsed="2.238117"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:41.432945" elapsed="0.372614"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:41.807412" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:41.807380" elapsed="0.000062">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:41.807509" elapsed="0.000010"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:41.805747" elapsed="0.001824">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:41.807629" elapsed="0.000011"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:41.807672" elapsed="0.000007"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:39.194474" elapsed="2.613230">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:41.807793" elapsed="0.067067"/>
+</kw>
+<doc>Test automated status updates for multiple orders</doc>
+<tag>automation</tag>
+<tag>bulk</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:39.194267" elapsed="2.680656">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t7" name="Order Status Automation With Conditions" line="148">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:41.875555" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:41.875442" elapsed="3.053189"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:44.928870" elapsed="0.366506"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:45.297063" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:45.297037" elapsed="0.000053">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:45.297147" elapsed="0.000010"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:45.295534" elapsed="0.001670">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:45.297259" elapsed="0.000010"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:45.297370" elapsed="0.000040"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:41.875314" elapsed="3.422455">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:45.297889" elapsed="0.071336"/>
+</kw>
+<doc>Test automated status updates with specific conditions</doc>
+<tag>automation</tag>
+<tag>conditions</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:41.875104" elapsed="3.494176">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t8" name="Order Status Automation With Notifications" line="169">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:45.369929" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:45.369817" elapsed="3.073276"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:48.443329" elapsed="0.384156"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:48.831107" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:48.831037" elapsed="0.000126">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:48.831299" elapsed="0.000017"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:48.827761" elapsed="0.003653">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:48.831527" elapsed="0.000022"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:48.831612" elapsed="0.000015"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:45.369690" elapsed="3.461989">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:48.831861" elapsed="0.079813"/>
+</kw>
+<doc>Test automated status updates with customer notifications</doc>
+<tag>automation</tag>
+<tag>notifications</tag>
+<tag>positive</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:45.369462" elapsed="3.542317">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t9" name="Disable Order Status Automation" line="193">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:48.912873" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:48.912683" elapsed="3.148026"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:52.060975" elapsed="0.366796"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:52.429486" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:52.429460" elapsed="0.000061">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:52.429672" elapsed="0.000018"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:52.427930" elapsed="0.001821">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:52.429812" elapsed="0.000013"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:52.429861" elapsed="0.000009"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:48.912466" elapsed="3.517432">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:52.430003" elapsed="0.064916"/>
+</kw>
+<doc>Test disabling automated status updates</doc>
+<tag>automation</tag>
+<tag>negative</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:48.912084" elapsed="3.582891">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<test id="s1-t10" name="Order Status Automation Error Handling" line="211">
+<kw name="Login As Admin User" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T01:07:52.495558" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/admin'.</msg>
+<arg>${ADMIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T01:07:52.495448" elapsed="3.052111"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T01:07:55.547867" elapsed="0.387890"/>
+</kw>
+<kw name="Fill Admin Login Form">
+<kw name="Wait For Element And Input">
+<msg time="2025-10-08T01:07:55.937846" level="FAIL">No keyword with name 'Wait For Element And Input' found.</msg>
+<arg>${AdminPageLocators.EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<status status="FAIL" start="2025-10-08T01:07:55.937818" elapsed="0.000057">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Wait For Element And Input">
+<arg>${AdminPageLocators.PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<status status="NOT RUN" start="2025-10-08T01:07:55.937939" elapsed="0.000010"/>
+</kw>
+<arg>${admin.credentials.email}</arg>
+<arg>${admin.credentials.password}</arg>
+<status status="FAIL" start="2025-10-08T01:07:55.935934" elapsed="0.002062">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Click Admin Login Button">
+<status status="NOT RUN" start="2025-10-08T01:07:55.938054" elapsed="0.000010"/>
+</kw>
+<kw name="Wait For Page Load">
+<status status="NOT RUN" start="2025-10-08T01:07:55.938097" elapsed="0.000008"/>
+</kw>
+<status status="FAIL" start="2025-10-08T01:07:52.495331" elapsed="3.442798">No keyword with name 'Wait For Element And Input' found.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T01:07:55.938224" elapsed="0.066946"/>
+</kw>
+<doc>Test error handling in automated status updates</doc>
+<tag>automation</tag>
+<tag>error</tag>
+<tag>negative</tag>
+<tag>status</tag>
+<status status="FAIL" start="2025-10-08T01:07:52.495139" elapsed="3.510084">Setup failed:
+No keyword with name 'Wait For Element And Input' found.</status>
+</test>
+<doc>Order Status Automation Tests for TastyIgniter</doc>
+<status status="FAIL" start="2025-10-08T01:07:29.090606" elapsed="26.914934"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="10" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="10" skip="0">automation</stat>
+<stat pass="0" fail="1" skip="0">bulk</stat>
+<stat pass="0" fail="1" skip="0">conditions</stat>
+<stat pass="0" fail="1" skip="0">error</stat>
+<stat pass="0" fail="2" skip="0">negative</stat>
+<stat pass="0" fail="1" skip="0">notifications</stat>
+<stat pass="0" fail="8" skip="0">positive</stat>
+<stat pass="0" fail="10" skip="0">status</stat>
+</tag>
+<suite>
+<stat name="08 Order Status Automation" id="s1" pass="0" fail="10" skip="0">08 Order Status Automation</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-10-08T01:07:29.086971" level="ERROR">Error in file '/Users/avishka/My/Tharaka/TastyIgniter/testing/robot-automation-test/tests/08_order_status_automation.robot' on line 404: Creating keyword 'Configure Status Automation' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2025-10-08T01:07:29.163878" level="WARN">Imported library '/Users/avishka/My/Tharaka/TastyIgniter/testing/robot-automation-test/libraries/common_keywords.py' contains no keywords.</msg>
+</errors>
+</robot>

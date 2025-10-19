@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.2 on darwin)" generated="2025-10-08T17:28:44.420416" rpa="false" schemaversion="5">
+<suite id="s1" name="01 User Registration" source="/Users/avishka/My/Tharaka/TastyIgniter/testing/robot-automation-test/tests/01_user_registration.robot">
+<test id="s1-t1" name="Valid User Registration" line="11">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:44.517887" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T17:28:44.517759" elapsed="2.568112"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.086149" elapsed="0.371087"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//body</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.457444" elapsed="0.009476"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:28:44.517415" elapsed="2.949596"/>
+</kw>
+<kw name="Fill Registration Form">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.468752" elapsed="0.009895"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:47.478886" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.478743" elapsed="0.072889"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.551738" elapsed="0.008247"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:47.560258" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.560113" elapsed="0.030500"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.590726" elapsed="0.009668"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:47.600607" level="INFO">Typing text 'test@example.com' into text field '//input[@id='email']'.</msg>
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.600482" elapsed="0.025921"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.626498" elapsed="0.009690"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:47.636407" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.636287" elapsed="0.025397"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.661792" elapsed="0.008743"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:47.670745" level="INFO">Typing text 'password123' into text field '//input[@id='password-confirm']'.</msg>
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<arg>${confirm_password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.670624" elapsed="0.029410"/>
+</kw>
+<arg>${users.valid_user.name}</arg>
+<arg>${users.valid_user.email}</arg>
+<arg>${users.valid_user.password}</arg>
+<arg>${users.valid_user.password}</arg>
+<status status="PASS" start="2025-10-08T17:28:47.467186" elapsed="0.232923"/>
+</kw>
+<kw name="Click Register Button">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.700310" elapsed="0.007003"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:47.707529" level="INFO">Clicking element '//button[@type='submit']'.</msg>
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.707417" elapsed="0.022626"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:28:47.700193" elapsed="0.029910"/>
+</kw>
+<kw name="Wait For Success Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:28:49.732602" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:28:47.730327" elapsed="2.002347"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:49.736050" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.732828" elapsed="0.003241"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:28:49.736232" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.736147" elapsed="0.000103"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:28:49.736328" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.736296" elapsed="0.000046"/>
+</kw>
+<arg>Registration successful</arg>
+<status status="PASS" start="2025-10-08T17:28:47.730197" elapsed="2.006169"/>
+</kw>
+<kw name="Verify User Is Redirected To Login Page">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//body</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.736511" elapsed="0.003023"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:49.741882" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.739599" elapsed="0.002315"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2025-10-08T17:28:49.742167" level="FAIL">'http://localhost:8000/register' does not contain 'login'</msg>
+<arg>${current_url}</arg>
+<arg>login</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="FAIL" start="2025-10-08T17:28:49.742010" elapsed="0.000259">'http://localhost:8000/register' does not contain 'login'</status>
+</kw>
+<status status="FAIL" start="2025-10-08T17:28:49.736424" elapsed="0.005914">'http://localhost:8000/register' does not contain 'login'</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.742459" elapsed="0.094620"/>
+</kw>
+<doc>Test successful user registration with valid data</doc>
+<tag>positive</tag>
+<tag>registration</tag>
+<status status="FAIL" start="2025-10-08T17:28:44.517110" elapsed="5.320138">'http://localhost:8000/register' does not contain 'login'</status>
+</test>
+<test id="s1-t2" name="Registration With Invalid Email" line="27">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:49.838041" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T17:28:49.837938" elapsed="6.565415"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.403679" elapsed="0.372498"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//body</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.776299" elapsed="0.009177"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:28:49.837813" elapsed="6.947741"/>
+</kw>
+<kw name="Fill Registration Form">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.786846" elapsed="0.012016"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:56.799107" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.798970" elapsed="0.066808"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.865889" elapsed="0.007061"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:56.873181" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.873053" elapsed="0.023255"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.896431" elapsed="0.006788"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:56.903416" level="INFO">Typing text 'invalid-email' into text field '//input[@id='email']'.</msg>
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.903308" elapsed="0.049194"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.952594" elapsed="0.007572"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:56.960387" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.960267" elapsed="0.027415"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.987782" elapsed="0.007112"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:56.995113" level="INFO">Typing text 'password123' into text field '//input[@id='password-confirm']'.</msg>
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<arg>${confirm_password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:56.994992" elapsed="0.023231"/>
+</kw>
+<arg>${users.valid_user.name}</arg>
+<arg>invalid-email</arg>
+<arg>${users.valid_user.password}</arg>
+<arg>${users.valid_user.password}</arg>
+<status status="PASS" start="2025-10-08T17:28:56.785702" elapsed="0.232579"/>
+</kw>
+<kw name="Click Register Button">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:28:57.018487" elapsed="0.007288"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:57.026020" level="INFO">Clicking element '//button[@type='submit']'.</msg>
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:28:57.025889" elapsed="0.024134"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:28:57.018363" elapsed="0.031724"/>
+</kw>
+<kw name="Wait For Error Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:28:59.051541" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:28:57.050299" elapsed="2.001310"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:59.053694" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:28:59.051708" elapsed="0.002002"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:28:59.053848" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:28:59.053780" elapsed="0.000084"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:28:59.053933" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:28:59.053899" elapsed="0.000047"/>
+</kw>
+<arg>Invalid email format</arg>
+<status status="PASS" start="2025-10-08T17:28:57.050172" elapsed="2.003798"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T17:28:59.054051" elapsed="0.070450"/>
+</kw>
+<doc>Test registration with invalid email format</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="PASS" start="2025-10-08T17:28:49.837583" elapsed="9.286996"/>
+</test>
+<test id="s1-t3" name="Registration With Mismatched Passwords" line="42">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:28:59.125225" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T17:28:59.125124" elapsed="2.606645"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T17:29:01.732284" elapsed="0.373096"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//body</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.105505" elapsed="0.005460"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:28:59.125002" elapsed="2.986281"/>
+</kw>
+<kw name="Fill Registration Form">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.112483" elapsed="0.012336"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:02.125072" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.124927" elapsed="0.062217"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.187243" elapsed="0.007203"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:02.194661" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.194540" elapsed="0.023691"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.218327" elapsed="0.007292"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:02.225860" level="INFO">Typing text 'test@example.com' into text field '//input[@id='email']'.</msg>
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.225725" elapsed="0.023430"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.249251" elapsed="0.006663"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:02.256162" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.256025" elapsed="0.024676"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.280798" elapsed="0.006455"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:02.287431" level="INFO">Typing text 'different-password' into text field '//input[@id='password-confirm']'.</msg>
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<arg>${confirm_password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.287326" elapsed="0.024592"/>
+</kw>
+<arg>${users.valid_user.name}</arg>
+<arg>${users.valid_user.email}</arg>
+<arg>${users.valid_user.password}</arg>
+<arg>different-password</arg>
+<status status="PASS" start="2025-10-08T17:29:02.111428" elapsed="0.200549"/>
+</kw>
+<kw name="Click Register Button">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.312182" elapsed="0.006501"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:02.318870" level="INFO">Clicking element '//button[@type='submit']'.</msg>
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.318769" elapsed="0.025548"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:29:02.312066" elapsed="0.032312"/>
+</kw>
+<kw name="Wait For Error Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:29:04.344761" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:29:02.344609" elapsed="2.000292"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:04.348929" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:29:04.345111" elapsed="0.003858"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:04.349266" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:04.349115" elapsed="0.000188"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:04.349451" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:04.349387" elapsed="0.000095"/>
+</kw>
+<arg>Passwords do not match</arg>
+<status status="PASS" start="2025-10-08T17:29:02.344467" elapsed="2.005066"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T17:29:04.349678" elapsed="0.076437"/>
+</kw>
+<doc>Test registration with mismatched passwords</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="PASS" start="2025-10-08T17:28:59.124810" elapsed="5.301358"/>
+</test>
+<test id="s1-t4" name="Registration With Empty Fields" line="57">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:04.426721" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T17:29:04.426622" elapsed="2.262587"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T17:29:06.689504" elapsed="0.389668"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//body</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-08T17:29:07.079304" elapsed="0.007449"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:29:04.426509" elapsed="2.660338"/>
+</kw>
+<kw name="Click Register Button">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:07.087354" elapsed="0.013952"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:07.101551" level="INFO">Clicking element '//button[@type='submit']'.</msg>
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:07.101426" elapsed="0.028370"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:29:07.087029" elapsed="0.042924"/>
+</kw>
+<kw name="Wait For Error Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:29:09.131740" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:29:07.130210" elapsed="2.001663"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:09.135953" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:29:09.132053" elapsed="0.003923"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:09.136159" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:09.136068" elapsed="0.000108"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:09.136246" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:09.136215" elapsed="0.000044"/>
+</kw>
+<arg>Name is required</arg>
+<status status="PASS" start="2025-10-08T17:29:07.130059" elapsed="2.006225"/>
+</kw>
+<kw name="Wait For Error Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:29:11.136967" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:29:09.136433" elapsed="2.000682"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:11.142214" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:29:11.137327" elapsed="0.004957"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:11.142682" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:11.142516" elapsed="0.000202"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:11.142851" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:11.142793" elapsed="0.000085"/>
+</kw>
+<arg>Email is required</arg>
+<status status="PASS" start="2025-10-08T17:29:09.136346" elapsed="2.006583"/>
+</kw>
+<kw name="Wait For Error Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:29:13.145350" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:29:11.143240" elapsed="2.002252"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:13.148649" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:29:13.145672" elapsed="0.003016"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:13.148960" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:13.148825" elapsed="0.000169"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:13.149142" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:13.149072" elapsed="0.000097"/>
+</kw>
+<arg>Password is required</arg>
+<status status="PASS" start="2025-10-08T17:29:11.143048" elapsed="2.006172"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T17:29:13.149357" elapsed="0.078732"/>
+</kw>
+<doc>Test registration with empty required fields</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="PASS" start="2025-10-08T17:29:04.426324" elapsed="8.801819"/>
+</test>
+<test id="s1-t5" name="Registration With Existing Email" line="71">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:13.228719" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T17:29:13.228610" elapsed="2.695742"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T17:29:15.924650" elapsed="0.369362"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//body</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.294141" elapsed="0.009673"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:29:13.228494" elapsed="3.075391"/>
+</kw>
+<kw name="Fill Registration Form">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.305611" elapsed="0.008950"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:16.314767" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
+<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.314650" elapsed="0.065384"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.380180" elapsed="0.006879"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:16.387275" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
+<arg>${REGISTER_LAST_NAME_INPUT}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.387153" elapsed="0.023485"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.410733" elapsed="0.006405"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:16.417337" level="INFO">Typing text 'test@example.com' into text field '//input[@id='email']'.</msg>
+<arg>${REGISTER_EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.417225" elapsed="0.023985"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.441334" elapsed="0.006584"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:16.448090" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
+<arg>${REGISTER_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.447989" elapsed="0.023694"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.471778" elapsed="0.007039"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:16.479037" level="INFO">Typing text 'password123' into text field '//input[@id='password-confirm']'.</msg>
+<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
+<arg>${confirm_password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.478913" elapsed="0.023199"/>
+</kw>
+<arg>${users.valid_user.name}</arg>
+<arg>${users.valid_user.email}</arg>
+<arg>${users.valid_user.password}</arg>
+<arg>${users.valid_user.password}</arg>
+<status status="PASS" start="2025-10-08T17:29:16.304018" elapsed="0.198154"/>
+</kw>
+<kw name="Click Register Button">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.502369" elapsed="0.007119"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:16.509714" level="INFO">Clicking element '//button[@type='submit']'.</msg>
+<arg>${REGISTER_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.509595" elapsed="0.023672"/>
+</kw>
+<status status="PASS" start="2025-10-08T17:29:16.502253" elapsed="0.031074"/>
+</kw>
+<kw name="Wait For Error Message">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-08T17:29:18.535561" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-08T17:29:16.533545" elapsed="2.002177"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-08T17:29:18.542082" level="INFO">${current_url} = http://localhost:8000/register</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-08T17:29:18.535952" elapsed="0.006180"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:18.542342" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
+<arg>Current URL after form submission: ${current_url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:18.542239" elapsed="0.000124"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-10-08T17:29:18.542434" level="INFO">Form submission completed</msg>
+<arg>Form submission completed</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-10-08T17:29:18.542402" elapsed="0.000045"/>
+</kw>
+<arg>Email already exists</arg>
+<status status="PASS" start="2025-10-08T17:29:16.533414" elapsed="2.009058"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T17:29:18.542543" elapsed="0.076109"/>
+</kw>
+<doc>Test registration with already existing email</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="PASS" start="2025-10-08T17:29:13.228306" elapsed="5.390401"/>
+</test>
+<doc>User Registration Tests for TastyIgniter</doc>
+<status status="FAIL" start="2025-10-08T17:28:44.421059" elapsed="34.197964"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="4" fail="0" skip="0">negative</stat>
+<stat pass="0" fail="1" skip="0">positive</stat>
+<stat pass="4" fail="1" skip="0">registration</stat>
+</tag>
+<suite>
+<stat name="01 User Registration" id="s1" pass="4" fail="1" skip="0">01 User Registration</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

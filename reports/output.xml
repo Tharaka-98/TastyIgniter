@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.2 on darwin)" generated="2025-10-08T02:24:28.715046" rpa="false" schemaversion="5">
+<suite id="s1" name="01 User Registration" source="/Users/avishka/My/Tharaka/TastyIgniter/testing/robot-automation-test/tests/01_user_registration.robot">
+<test id="s1-t1" name="Valid User Registration" line="11">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T02:24:28.809885" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T02:24:28.809768" elapsed="3.160711"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T02:24:31.971084" elapsed="0.377181"/>
+</kw>
+<kw name="Wait For Page Load">
+<msg time="2025-10-08T02:24:32.348625" level="FAIL">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</msg>
+<status status="FAIL" start="2025-10-08T02:24:32.348598" elapsed="0.000075">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<status status="FAIL" start="2025-10-08T02:24:28.809415" elapsed="3.539362">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T02:24:32.348973" elapsed="0.071517"/>
+</kw>
+<doc>Test successful user registration with valid data</doc>
+<tag>positive</tag>
+<tag>registration</tag>
+<status status="FAIL" start="2025-10-08T02:24:28.809112" elapsed="3.611437">Setup failed:
+Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</test>
+<test id="s1-t2" name="Registration With Invalid Email" line="27">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T02:24:32.421382" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T02:24:32.421223" elapsed="2.598409"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T02:24:35.019882" elapsed="0.365987"/>
+</kw>
+<kw name="Wait For Page Load">
+<msg time="2025-10-08T02:24:35.386068" level="FAIL">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</msg>
+<status status="FAIL" start="2025-10-08T02:24:35.386041" elapsed="0.000067">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<status status="FAIL" start="2025-10-08T02:24:32.421058" elapsed="2.965131">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T02:24:35.386335" elapsed="0.093668"/>
+</kw>
+<doc>Test registration with invalid email format</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="FAIL" start="2025-10-08T02:24:32.420779" elapsed="3.059341">Setup failed:
+Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</test>
+<test id="s1-t3" name="Registration With Mismatched Passwords" line="42">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T02:24:35.484545" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T02:24:35.483882" elapsed="2.606342"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T02:24:38.090764" elapsed="0.375033"/>
+</kw>
+<kw name="Wait For Page Load">
+<msg time="2025-10-08T02:24:38.465982" level="FAIL">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</msg>
+<status status="FAIL" start="2025-10-08T02:24:38.465962" elapsed="0.000053">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<status status="FAIL" start="2025-10-08T02:24:35.483544" elapsed="2.982546">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T02:24:38.466223" elapsed="0.095007"/>
+</kw>
+<doc>Test registration with mismatched passwords</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="FAIL" start="2025-10-08T02:24:35.481410" elapsed="3.080100">Setup failed:
+Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</test>
+<test id="s1-t4" name="Registration With Empty Fields" line="57">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T02:24:38.565983" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T02:24:38.563969" elapsed="2.650853"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T02:24:41.215279" elapsed="0.369220"/>
+</kw>
+<kw name="Wait For Page Load">
+<msg time="2025-10-08T02:24:41.584708" level="FAIL">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</msg>
+<status status="FAIL" start="2025-10-08T02:24:41.584684" elapsed="0.000060">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<status status="FAIL" start="2025-10-08T02:24:38.563350" elapsed="3.021475">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T02:24:41.584963" elapsed="0.064938"/>
+</kw>
+<doc>Test registration with empty required fields</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="FAIL" start="2025-10-08T02:24:38.562060" elapsed="3.087904">Setup failed:
+Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</test>
+<test id="s1-t5" name="Registration With Existing Email" line="71">
+<kw name="Open Browser And Navigate To Register Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-08T02:24:41.650610" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
+<arg>${REGISTER_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-08T02:24:41.650492" elapsed="2.546451"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-08T02:24:44.197310" elapsed="0.370201"/>
+</kw>
+<kw name="Wait For Page Load">
+<msg time="2025-10-08T02:24:44.567724" level="FAIL">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</msg>
+<status status="FAIL" start="2025-10-08T02:24:44.567695" elapsed="0.000070">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<status status="FAIL" start="2025-10-08T02:24:41.650370" elapsed="2.917480">Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-08T02:24:44.568018" elapsed="0.071894"/>
+</kw>
+<doc>Test registration with already existing email</doc>
+<tag>negative</tag>
+<tag>registration</tag>
+<status status="FAIL" start="2025-10-08T02:24:41.650146" elapsed="2.989829">Setup failed:
+Multiple keywords with name 'Wait For Page Load' found. Give the full name of the keyword you want to use:
+    common_keywords.Wait For Page Load
+    simple_keywords.Wait For Page Load</status>
+</test>
+<doc>User Registration Tests for TastyIgniter</doc>
+<status status="FAIL" start="2025-10-08T02:24:28.715692" elapsed="15.924648"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="5" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="4" skip="0">negative</stat>
+<stat pass="0" fail="1" skip="0">positive</stat>
+<stat pass="0" fail="5" skip="0">registration</stat>
+</tag>
+<suite>
+<stat name="01 User Registration" id="s1" pass="0" fail="5" skip="0">01 User Registration</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

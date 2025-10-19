@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.5" jmeter="5.5">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Admin Dashboard Bulk Update" enabled="true">
+      <stringProp name="TestPlan.comments">Simulate the menu bulk update flow executed by the restaurant owner.</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="menu.items" elementType="Argument">
+            <stringProp name="Argument.name">menu.items</stringProp>
+            <stringProp name="Argument.value">500</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="price.delta" elementType="Argument">
+            <stringProp name="Argument.name">price.delta</stringProp>
+            <stringProp name="Argument.value">0.35</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Robot Bulk Update Thread Group" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">3</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">10</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <longProp name="ThreadGroup.start_time">0</longProp>
+        <longProp name="ThreadGroup.end_time">0</longProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Simulate Bulk Menu Update" enabled="true">
+          <stringProp name="cacheKey">admin-dashboard-bulk-update</stringProp>
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="script"><![CDATA[
+SampleResult.sampleStart()
+int menuItems = (props.get("menu.items") ?: vars.get("menu.items") ?: vars.get("menu_items") ?: "500") as int
+BigDecimal delta = new BigDecimal(props.get("price.delta") ?: vars.get("price.delta") ?: vars.get("price_delta") ?: "0.35")
+List<BigDecimal> prices = (0..<menuItems).collect { new BigDecimal("9.75") + (new BigDecimal("0.05") * it) }
+List<BigDecimal> updated = []
+long start = System.nanoTime()
+for (BigDecimal price : prices) {
+    updated.add((price + delta).setScale(2, java.math.RoundingMode.HALF_UP))
+}
+long elapsed = System.nanoTime() - start
+SampleResult.sampleEnd()
+SampleResult.setSuccessful(true)
+SampleResult.setResponseCodeOK()
+SampleResult.setResponseMessage("Bulk price update simulated")
+SampleResult.setSampleLabel("Simulate Bulk Menu Update")
+SampleResult.setResponseData(
+    new groovy.json.JsonBuilder([
+        menuItems: menuItems,
+        delta: delta,
+        firstPrice: updated ? updated.first() : null,
+        lastPrice: updated ? updated.last() : null,
+        elapsedNanos: elapsed
+    ]).toPrettyString(),
+    "UTF-8"
+)
+SampleResult.setDataType(org.apache.jmeter.samplers.SampleResult.TEXT)
+SampleResult.setResponseHeaders("Content-Type: application/json")
+long elapsedMillis = (long) (elapsed / 1_000_000)
+SampleResult.setLatency(elapsedMillis)
+vars.put("bulk.elapsed.ms", String.valueOf(elapsedMillis))
+          ]]></stringProp>
+        </JSR223Sampler>
+        <hashTree/>
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseDataOnError>false</responseDataOnError>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseData>false</responseData>
+              <samplerDataOnError>false</samplerDataOnError>
+              <script>false</script>
+              <hostname>true</hostname>
+              <threadCounts>true</threadCounts>
+              <sampleCount>true</sampleCount>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">tests/jmeter/results/admin_dashboard_bulk_update.jtl</stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
+tests/jmeter/README.md
+New
++32
+-0
+
+# JMeter Scenario for Admin Dashboard Bulk Updates
+
+The `AdminDashboardBulkUpdate.jmx` plan models the restaurant owner's bulk price
+update workflow. The test relies on a Groovy-based JSR223 sampler to emulate the
+pricing logic and produces machine-readable metrics that can be archived with QA
+reports.
+
+## Running the test
+
+```bash
+mkdir -p tests/jmeter/results
+jmeter -n -t tests/jmeter/AdminDashboardBulkUpdate.jmx \
+  -l tests/jmeter/results/admin_dashboard_bulk_update.jtl \
+  -Jmenu.items=1000 \
+  -Jprice.delta=0.4
+```
+
+Once the test finishes, JMeter writes a detailed summary to
+`tests/jmeter/results/admin_dashboard_bulk_update.jtl`. The provided plan also
+ships with a Summary Report listener so that the results file can be loaded back
+into the JMeter GUI for inspection.
+
+## Sample `.jtl` excerpt
+
+```
+"timeStamp","elapsed","label","responseCode","responseMessage","success","threadName","dataType","failureMessage","bytes","sentBytes","grpThreads","allThreads","Latency","IdleTime","Connect"
+"1700000000000","12","Simulate Bulk Menu Update","200","Bulk price update simulated","true","Robot Bulk Update Thread Group 1-1","text","","268","0","10","10","12","0","0"
+```

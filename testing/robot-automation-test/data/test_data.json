@@ -1,0 +1,237 @@
+{
+  "users": {
+    "valid_user": {
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "password123",
+      "phone": "+1234567890"
+    },
+    "admin_user": {
+      "name": "Admin User",
+      "email": "admin@example.com",
+      "password": "admin123"
+    },
+    "invalid_user": {
+      "name": "",
+      "email": "invalid-email",
+      "password": "123"
+    }
+  },
+  "restaurant": {
+    "name": "Test Restaurant",
+    "address": "123 Test Street, Test City, TC 12345",
+    "phone": "+1234567890",
+    "email": "restaurant@example.com"
+  },
+  "menu_items": [
+    {
+      "name": "Test Pizza",
+      "description": "Delicious test pizza",
+      "price": "15.99",
+      "category": "Main Course"
+    },
+    {
+      "name": "Test Burger",
+      "description": "Juicy test burger",
+      "price": "12.99",
+      "category": "Main Course"
+    },
+    {
+      "name": "Test Salad",
+      "description": "Fresh test salad",
+      "price": "8.99",
+      "category": "Appetizer"
+    }
+  ],
+  "orders": {
+    "valid_order": {
+      "items": [
+        {
+          "name": "Test Pizza",
+          "quantity": 2,
+          "price": "15.99"
+        },
+        {
+          "name": "Test Burger",
+          "quantity": 1,
+          "price": "12.99"
+        }
+      ],
+      "delivery_address": "123 Test Street, Test City, TC 12345",
+      "phone": "+1234567890",
+      "notes": "Test order notes"
+    }
+  },
+  "payment": {
+    "card_number": "4111111111111111",
+    "expiry_month": "12",
+    "expiry_year": "2025",
+    "cvv": "123",
+    "cardholder_name": "Test User"
+  },
+  "admin": {
+    "credentials": {
+      "email": "admin@tastyigniter.com",
+      "password": "admin123"
+    }
+  },
+  "drivers": {
+    "available_driver": {
+      "id": "driver_001",
+      "name": "John Driver",
+      "phone": "+1234567890",
+      "status": "available",
+      "vehicle": "Honda Civic"
+    },
+    "available_driver2": {
+      "id": "driver_002",
+      "name": "Jane Driver",
+      "phone": "+1234567891",
+      "status": "available",
+      "vehicle": "Toyota Camry"
+    },
+    "unavailable_driver": {
+      "id": "driver_003",
+      "name": "Bob Driver",
+      "phone": "+1234567892",
+      "status": "busy",
+      "vehicle": "Ford Focus"
+    }
+  },
+  "orders": {
+    "valid_order": {
+      "items": [
+        {
+          "name": "Test Pizza",
+          "quantity": 2,
+          "price": "15.99"
+        },
+        {
+          "name": "Test Burger",
+          "quantity": 1,
+          "price": "12.99"
+        }
+      ],
+      "delivery_address": "123 Test Street, Test City, TC 12345",
+      "phone": "+1234567890",
+      "notes": "Test order notes"
+    },
+    "pending_order": {
+      "order_id": "ORD-001",
+      "status": "pending",
+      "customer_name": "Test Customer",
+      "total": "44.97"
+    },
+    "confirmed_order": {
+      "order_id": "ORD-002",
+      "status": "confirmed",
+      "customer_name": "Test Customer 2",
+      "total": "32.98"
+    },
+    "preparing_order": {
+      "order_id": "ORD-003",
+      "status": "preparing",
+      "customer_name": "Test Customer 3",
+      "total": "25.99"
+    },
+    "ready_order": {
+      "order_id": "ORD-004",
+      "status": "ready",
+      "customer_name": "Test Customer 4",
+      "total": "18.99",
+      "driver_id": "driver_001"
+    },
+    "out_for_delivery_order": {
+      "order_id": "ORD-005",
+      "status": "out_for_delivery",
+      "customer_name": "Test Customer 5",
+      "total": "22.99",
+      "driver_id": "driver_002"
+    },
+    "assigned_order": {
+      "order_id": "ORD-006",
+      "status": "assigned",
+      "customer_name": "Test Customer 6",
+      "total": "35.99",
+      "driver_id": "driver_001"
+    },
+    "batch_orders": {
+      "order_ids": ["ORD-007", "ORD-008", "ORD-009"]
+    },
+    "test_order": {
+      "order_id": "ORD-010",
+      "status": "pending",
+      "customer_name": "Test Customer 7",
+      "total": "28.99"
+    },
+    "conditional_order": {
+      "order_id": "ORD-011",
+      "status": "pending",
+      "customer_name": "Test Customer 8",
+      "total": "42.99",
+      "conditions": {
+        "priority": "high",
+        "delivery_time": "rush"
+      }
+    },
+    "notification_test_order": {
+      "order_id": "ORD-012",
+      "status": "pending",
+      "customer_name": "Test Customer 9",
+      "total": "31.99",
+      "customer_email": "customer@example.com"
+    },
+    "bulk_test_orders": [
+      {
+        "order_id": "ORD-013",
+        "status": "pending",
+        "customer_name": "Bulk Customer 1",
+        "total": "19.99"
+      },
+      {
+        "order_id": "ORD-014",
+        "status": "pending",
+        "customer_name": "Bulk Customer 2",
+        "total": "24.99"
+      },
+      {
+        "order_id": "ORD-015",
+        "status": "pending",
+        "customer_name": "Bulk Customer 3",
+        "total": "29.99"
+      }
+    ]
+  },
+  "automation_rules": {
+    "bulk_rules": [
+      {
+        "from_status": "pending",
+        "to_status": "confirmed",
+        "delay": 5
+      },
+      {
+        "from_status": "confirmed",
+        "to_status": "preparing",
+        "delay": 3
+      }
+    ],
+    "expected_statuses": ["confirmed", "preparing", "ready"],
+    "conditional_rules": [
+      {
+        "condition": "priority == 'high'",
+        "action": "status = 'confirmed'",
+        "delay": 1
+      }
+    ],
+    "expected_status": "confirmed",
+    "invalid_rule": {
+      "from_status": "invalid_status",
+      "to_status": "confirmed",
+      "invalid_delay": -5
+    }
+  },
+  "notification_settings": {
+    "email": "notifications@tastyigniter.com",
+    "sms": "+1234567890"
+  }
+}
