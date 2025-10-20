@@ -1,722 +1,811 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.3.2 (Python 3.13.2 on darwin)" generated="2025-10-08T17:28:44.420416" rpa="false" schemaversion="5">
-<suite id="s1" name="01 User Registration" source="/Users/avishka/My/Tharaka/TastyIgniter/testing/robot-automation-test/tests/01_user_registration.robot">
-<test id="s1-t1" name="Valid User Registration" line="11">
-<kw name="Open Browser And Navigate To Register Page" type="SETUP">
-<kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:44.517887" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
-<arg>${REGISTER_URL}</arg>
-<arg>${BROWSER}</arg>
-<doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-10-08T17:28:44.517759" elapsed="2.568112"/>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on darwin)" generated="2025-10-20T22:04:07.154887" rpa="false" schemaversion="5">
+<suite id="s1" name="05 Api Testing" source="/Users/tharakasenevirathne/Desktop/TastyIgniter/testing/robot-automation-test/tests/05_api_testing.robot">
+<test id="s1-t1" name="API User Registration" line="14">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2025-10-20T22:04:07.844322" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:07.844185" elapsed="0.000391"/>
 </kw>
-<kw name="Maximize Browser Window" owner="SeleniumLibrary">
-<doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.086149" elapsed="0.371087"/>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.844805" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=${CONTENT_TYPE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.844672" elapsed="0.000146"/>
 </kw>
-<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
-<arg>//body</arg>
-<doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.457444" elapsed="0.009476"/>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.845484" level="INFO">${payload} = {'name': 'Test User', 'email': 'test@example.com', 'password': 'password123', 'password_confirmation': 'password123'}</msg>
+<var>${payload}</var>
+<arg>name=${users.valid_user.name}</arg>
+<arg>email=${users.valid_user.email}</arg>
+<arg>password=${users.valid_user.password}</arg>
+<arg>password_confirmation=${users.valid_user.password}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.844864" elapsed="0.000632"/>
 </kw>
-<status status="PASS" start="2025-10-08T17:28:44.517415" elapsed="2.949596"/>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:07.899347" level="INFO">POST Request : url=http://127.0.0.1:8000/api/register 
+ path_url=/api/register 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '117'} 
+ body=b'{"name": "Test User", "email": "test@example.com", "password": "password123", "password_confirmation": "password123"}' 
+ </msg>
+<msg time="2025-10-20T22:04:07.899400" level="INFO">POST Response : url=http://127.0.0.1:8000/api/register 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:07 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:07.899477" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/register</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/register</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.845542" elapsed="0.054636">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/register</status>
 </kw>
-<kw name="Fill Registration Form">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.468752" elapsed="0.009895"/>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>201</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.900282" elapsed="0.000015"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:47.478886" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.478743" elapsed="0.072889"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>user</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.900335" elapsed="0.000008"/>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.551738" elapsed="0.008247"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.900372" elapsed="0.000005"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:47.560258" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.560113" elapsed="0.030500"/>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:07.900545" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:07.900495" elapsed="0.000091"/>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.590726" elapsed="0.009668"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:47.600607" level="INFO">Typing text 'test@example.com' into text field '//input[@id='email']'.</msg>
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<arg>${email}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.600482" elapsed="0.025921"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.626498" elapsed="0.009690"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:47.636407" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<arg>${password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.636287" elapsed="0.025397"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.661792" elapsed="0.008743"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:47.670745" level="INFO">Typing text 'password123' into text field '//input[@id='password-confirm']'.</msg>
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<arg>${confirm_password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.670624" elapsed="0.029410"/>
-</kw>
-<arg>${users.valid_user.name}</arg>
-<arg>${users.valid_user.email}</arg>
-<arg>${users.valid_user.password}</arg>
-<arg>${users.valid_user.password}</arg>
-<status status="PASS" start="2025-10-08T17:28:47.467186" elapsed="0.232923"/>
-</kw>
-<kw name="Click Register Button">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.700310" elapsed="0.007003"/>
-</kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:47.707529" level="INFO">Clicking element '//button[@type='submit']'.</msg>
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.707417" elapsed="0.022626"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:28:47.700193" elapsed="0.029910"/>
-</kw>
-<kw name="Wait For Success Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:28:49.732602" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:28:47.730327" elapsed="2.002347"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:49.736050" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.732828" elapsed="0.003241"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:28:49.736232" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.736147" elapsed="0.000103"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:28:49.736328" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.736296" elapsed="0.000046"/>
-</kw>
-<arg>Registration successful</arg>
-<status status="PASS" start="2025-10-08T17:28:47.730197" elapsed="2.006169"/>
-</kw>
-<kw name="Verify User Is Redirected To Login Page">
-<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
-<arg>//body</arg>
-<doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.736511" elapsed="0.003023"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:49.741882" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.739599" elapsed="0.002315"/>
-</kw>
-<kw name="Should Contain" owner="BuiltIn">
-<msg time="2025-10-08T17:28:49.742167" level="FAIL">'http://localhost:8000/register' does not contain 'login'</msg>
-<arg>${current_url}</arg>
-<arg>login</arg>
-<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
-<status status="FAIL" start="2025-10-08T17:28:49.742010" elapsed="0.000259">'http://localhost:8000/register' does not contain 'login'</status>
-</kw>
-<status status="FAIL" start="2025-10-08T17:28:49.736424" elapsed="0.005914">'http://localhost:8000/register' does not contain 'login'</status>
-</kw>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.742459" elapsed="0.094620"/>
-</kw>
-<doc>Test successful user registration with valid data</doc>
-<tag>positive</tag>
+<doc>Test user registration via API</doc>
+<tag>api</tag>
 <tag>registration</tag>
-<status status="FAIL" start="2025-10-08T17:28:44.517110" elapsed="5.320138">'http://localhost:8000/register' does not contain 'login'</status>
+<status status="FAIL" start="2025-10-20T22:04:07.843691" elapsed="0.056913">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/register</status>
 </test>
-<test id="s1-t2" name="Registration With Invalid Email" line="27">
-<kw name="Open Browser And Navigate To Register Page" type="SETUP">
-<kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:49.838041" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
-<arg>${REGISTER_URL}</arg>
-<arg>${BROWSER}</arg>
-<doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-10-08T17:28:49.837938" elapsed="6.565415"/>
+<test id="s1-t2" name="API User Login" line="33">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2025-10-20T22:04:07.900947" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:07.900881" elapsed="0.000144"/>
 </kw>
-<kw name="Maximize Browser Window" owner="SeleniumLibrary">
-<doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.403679" elapsed="0.372498"/>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.901232" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=${CONTENT_TYPE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.901099" elapsed="0.000147"/>
 </kw>
-<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
-<arg>//body</arg>
-<doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.776299" elapsed="0.009177"/>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.901691" level="INFO">${payload} = {'email': 'test@example.com', 'password': 'password123'}</msg>
+<var>${payload}</var>
+<arg>email=${users.valid_user.email}</arg>
+<arg>password=${users.valid_user.password}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.901295" elapsed="0.000407"/>
 </kw>
-<status status="PASS" start="2025-10-08T17:28:49.837813" elapsed="6.947741"/>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:07.926054" level="INFO">POST Request : url=http://127.0.0.1:8000/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '56'} 
+ body=b'{"email": "test@example.com", "password": "password123"}' 
+ </msg>
+<msg time="2025-10-20T22:04:07.926106" level="INFO">POST Response : url=http://127.0.0.1:8000/api/login 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:07 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:07.926230" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/login</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.901746" elapsed="0.024807">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
 </kw>
-<kw name="Fill Registration Form">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.786846" elapsed="0.012016"/>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.926636" elapsed="0.000012"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:56.799107" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.798970" elapsed="0.066808"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>token</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.926683" elapsed="0.000007"/>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.865889" elapsed="0.007061"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${response.json()}</arg>
+<arg>user</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.926722" elapsed="0.000006"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:56.873181" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.873053" elapsed="0.023255"/>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:07.926864" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:07.926824" elapsed="0.000067"/>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.896431" elapsed="0.006788"/>
+<doc>Test user login via API</doc>
+<tag>api</tag>
+<tag>login</tag>
+<status status="FAIL" start="2025-10-20T22:04:07.900729" elapsed="0.026177">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</test>
+<test id="s1-t3" name="API Get Menu Items" line="50">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2025-10-20T22:04:07.927229" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:07.927172" elapsed="0.000121"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:56.903416" level="INFO">Typing text 'invalid-email' into text field '//input[@id='email']'.</msg>
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<arg>${email}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.903308" elapsed="0.049194"/>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:07.950752" level="INFO">GET Request : url=http://127.0.0.1:8000/api/menu 
+ path_url=/api/menu 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-10-20T22:04:07.950801" level="INFO">GET Response : url=http://127.0.0.1:8000/api/menu 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:07 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:07.950864" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/menu</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.927333" elapsed="0.023824">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</status>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.952594" elapsed="0.007572"/>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951232" elapsed="0.000011"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:56.960387" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<arg>${password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.960267" elapsed="0.027415"/>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${menu_items}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951275" elapsed="0.000007"/>
 </kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.987782" elapsed="0.007112"/>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<arg>${menu_items}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951309" elapsed="0.000006"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:56.995113" level="INFO">Typing text 'password123' into text field '//input[@id='password-confirm']'.</msg>
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<arg>${confirm_password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:56.994992" elapsed="0.023231"/>
+<for flavor="IN">
+<iter>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${item}</arg>
+<arg>id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951437" elapsed="0.000008"/>
 </kw>
-<arg>${users.valid_user.name}</arg>
-<arg>invalid-email</arg>
-<arg>${users.valid_user.password}</arg>
-<arg>${users.valid_user.password}</arg>
-<status status="PASS" start="2025-10-08T17:28:56.785702" elapsed="0.232579"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${item}</arg>
+<arg>name</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951474" elapsed="0.000006"/>
 </kw>
-<kw name="Click Register Button">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:28:57.018487" elapsed="0.007288"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${item}</arg>
+<arg>price</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951506" elapsed="0.000006"/>
 </kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:57.026020" level="INFO">Clicking element '//button[@type='submit']'.</msg>
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:28:57.025889" elapsed="0.024134"/>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${item}</arg>
+<arg>description</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951538" elapsed="0.000006"/>
 </kw>
-<status status="PASS" start="2025-10-08T17:28:57.018363" elapsed="0.031724"/>
+<var name="${item}"/>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951407" elapsed="0.000147"/>
+</iter>
+<var>${item}</var>
+<value>@{menu_items}</value>
+<status status="NOT RUN" start="2025-10-20T22:04:07.951340" elapsed="0.000228"/>
+</for>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:07.951713" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:07.951668" elapsed="0.000073"/>
 </kw>
-<kw name="Wait For Error Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:28:59.051541" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:28:57.050299" elapsed="2.001310"/>
+<doc>Test getting menu items via API</doc>
+<tag>api</tag>
+<tag>menu</tag>
+<status status="FAIL" start="2025-10-20T22:04:07.927030" elapsed="0.024725">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</status>
+</test>
+<test id="s1-t4" name="API Create Order" line="70">
+<kw name="Login And Get Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:07.952207" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:07.952155" elapsed="0.000118"/>
 </kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:59.053694" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:28:59.051708" elapsed="0.002002"/>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.952414" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=${CONTENT_TYPE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.952319" elapsed="0.000104"/>
 </kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:28:59.053848" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:28:59.053780" elapsed="0.000084"/>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.952785" level="INFO">${payload} = {'email': 'test@example.com', 'password': 'password123'}</msg>
+<var>${payload}</var>
+<arg>email=${users.valid_user.email}</arg>
+<arg>password=${users.valid_user.password}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.952462" elapsed="0.000332"/>
 </kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:28:59.053933" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:28:59.053899" elapsed="0.000047"/>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:07.977238" level="INFO">POST Request : url=http://127.0.0.1:8000/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '56'} 
+ body=b'{"email": "test@example.com", "password": "password123"}' 
+ </msg>
+<msg time="2025-10-20T22:04:07.977278" level="INFO">POST Response : url=http://127.0.0.1:8000/api/login 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:07 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:07.977354" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/login</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.952826" elapsed="0.024849">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
 </kw>
-<arg>Invalid email format</arg>
-<status status="PASS" start="2025-10-08T17:28:57.050172" elapsed="2.003798"/>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${token}</var>
+<arg>${response.json()['token']}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.977758" elapsed="0.000010"/>
 </kw>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-10-08T17:28:59.054051" elapsed="0.070450"/>
+<kw name="Set Test Variable" owner="BuiltIn">
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:07.977804" elapsed="0.000006"/>
 </kw>
-<doc>Test registration with invalid email format</doc>
+<doc>Login user and get authentication token</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.952047" elapsed="0.025810">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</kw>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:07.977973" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:07.977938" elapsed="0.000059"/>
+</kw>
+<doc>Test creating order via API</doc>
+<tag>api</tag>
+<tag>order</tag>
+<status status="FAIL" start="2025-10-20T22:04:07.951864" elapsed="0.026146">Setup failed:
+HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</test>
+<test id="s1-t5" name="API Get Order Details" line="90">
+<kw name="Login And Get Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:07.978417" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:07.978367" elapsed="0.000107"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.978599" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=${CONTENT_TYPE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.978512" elapsed="0.000095"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:07.978952" level="INFO">${payload} = {'email': 'test@example.com', 'password': 'password123'}</msg>
+<var>${payload}</var>
+<arg>email=${users.valid_user.email}</arg>
+<arg>password=${users.valid_user.password}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:07.978638" elapsed="0.000323"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.001824" level="INFO">POST Request : url=http://127.0.0.1:8000/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '56'} 
+ body=b'{"email": "test@example.com", "password": "password123"}' 
+ </msg>
+<msg time="2025-10-20T22:04:08.001874" level="INFO">POST Response : url=http://127.0.0.1:8000/api/login 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:08 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:08.001943" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/login</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.978992" elapsed="0.023259">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${token}</var>
+<arg>${response.json()['token']}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.002333" elapsed="0.000011"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.002380" elapsed="0.000006"/>
+</kw>
+<doc>Login user and get authentication token</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.978276" elapsed="0.024152">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</kw>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:08.002544" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:08.002509" elapsed="0.000058"/>
+</kw>
+<doc>Test getting order details via API</doc>
+<tag>api</tag>
+<tag>order</tag>
+<status status="FAIL" start="2025-10-20T22:04:07.978110" elapsed="0.024471">Setup failed:
+HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</test>
+<test id="s1-t6" name="API Update Order Status" line="114">
+<kw name="Login As Admin And Get Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.002983" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:08.002931" elapsed="0.000144"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:08.003205" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=${CONTENT_TYPE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:08.003116" elapsed="0.000098"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:08.003571" level="INFO">${payload} = {'email': 'admin@example.com', 'password': 'admin123'}</msg>
+<var>${payload}</var>
+<arg>email=${users.admin_user.email}</arg>
+<arg>password=${users.admin_user.password}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:08.003249" elapsed="0.000330"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.027078" level="INFO">POST Request : url=http://127.0.0.1:8000/api/admin/login 
+ path_url=/api/admin/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '54'} 
+ body=b'{"email": "admin@example.com", "password": "admin123"}' 
+ </msg>
+<msg time="2025-10-20T22:04:08.027121" level="INFO">POST Response : url=http://127.0.0.1:8000/api/admin/login 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:08 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:08.027178" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/admin/login</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/admin/login</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:08.003611" elapsed="0.024206">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/admin/login</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${token}</var>
+<arg>${response.json()['token']}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.027901" elapsed="0.000011"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.027952" elapsed="0.000006"/>
+</kw>
+<doc>Login admin user and get authentication token</doc>
+<status status="FAIL" start="2025-10-20T22:04:08.002848" elapsed="0.025148">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/admin/login</status>
+</kw>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:08.028097" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:08.028065" elapsed="0.000062"/>
+</kw>
+<doc>Test updating order status via API</doc>
+<tag>admin</tag>
+<tag>api</tag>
+<tag>order</tag>
+<status status="FAIL" start="2025-10-20T22:04:08.002684" elapsed="0.025456">Setup failed:
+HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/admin/login</status>
+</test>
+<test id="s1-t7" name="API Get Customer Orders" line="129">
+<kw name="Login And Get Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.028535" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:08.028489" elapsed="0.000095"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:08.028696" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=${CONTENT_TYPE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:08.028618" elapsed="0.000087"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:08.029041" level="INFO">${payload} = {'email': 'test@example.com', 'password': 'password123'}</msg>
+<var>${payload}</var>
+<arg>email=${users.valid_user.email}</arg>
+<arg>password=${users.valid_user.password}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:08.028736" elapsed="0.000314"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.052155" level="INFO">POST Request : url=http://127.0.0.1:8000/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '56'} 
+ body=b'{"email": "test@example.com", "password": "password123"}' 
+ </msg>
+<msg time="2025-10-20T22:04:08.052199" level="INFO">POST Response : url=http://127.0.0.1:8000/api/login 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:08 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:08.052258" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/login</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:08.029081" elapsed="0.023458">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${token}</var>
+<arg>${response.json()['token']}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.052626" elapsed="0.000011"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.052673" elapsed="0.000006"/>
+</kw>
+<doc>Login user and get authentication token</doc>
+<status status="FAIL" start="2025-10-20T22:04:08.028410" elapsed="0.024336">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</kw>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:08.052874" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:08.052833" elapsed="0.000065"/>
+</kw>
+<doc>Test getting customer orders via API</doc>
+<tag>api</tag>
+<tag>orders</tag>
+<status status="FAIL" start="2025-10-20T22:04:08.028238" elapsed="0.024674">Setup failed:
+HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/login</status>
+</test>
+<test id="s1-t8" name="API Invalid Authentication" line="142">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2025-10-20T22:04:08.053205" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:08.053146" elapsed="0.000117"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-20T22:04:08.053376" level="INFO">${headers} = {'Authorization': 'Bearer invalid_token'}</msg>
+<var>${headers}</var>
+<arg>Authorization=Bearer invalid_token</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-20T22:04:08.053306" elapsed="0.000080"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.077249" level="INFO">GET Request : url=http://127.0.0.1:8000/api/customer/orders 
+ path_url=/api/customer/orders 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer invalid_token'} 
+ body=None 
+ </msg>
+<msg time="2025-10-20T22:04:08.077294" level="INFO">GET Response : url=http://127.0.0.1:8000/api/customer/orders 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:08 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:08.077353" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/customer/orders</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/customer/orders</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:08.053421" elapsed="0.024227">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/customer/orders</status>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>401</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.077719" elapsed="0.000010"/>
+</kw>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:08.077847" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:08.077808" elapsed="0.000062"/>
+</kw>
+<doc>Test API with invalid authentication</doc>
+<tag>api</tag>
 <tag>negative</tag>
-<tag>registration</tag>
-<status status="PASS" start="2025-10-08T17:28:49.837583" elapsed="9.286996"/>
+<status status="FAIL" start="2025-10-20T22:04:08.053005" elapsed="0.024878">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/customer/orders</status>
 </test>
-<test id="s1-t3" name="Registration With Mismatched Passwords" line="42">
-<kw name="Open Browser And Navigate To Register Page" type="SETUP">
-<kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:28:59.125225" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
-<arg>${REGISTER_URL}</arg>
-<arg>${BROWSER}</arg>
-<doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-10-08T17:28:59.125124" elapsed="2.606645"/>
+<test id="s1-t9" name="API Rate Limiting" line="153">
+<kw name="Create Session" owner="RequestsLibrary" type="SETUP">
+<msg time="2025-10-20T22:04:08.078163" level="INFO">Creating Session using : alias=tastyigniter, url=http://127.0.0.1:8000/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>tastyigniter</arg>
+<arg>${API_BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-20T22:04:08.078109" elapsed="0.000108"/>
 </kw>
-<kw name="Maximize Browser Window" owner="SeleniumLibrary">
-<doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2025-10-08T17:29:01.732284" elapsed="0.373096"/>
-</kw>
-<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
-<arg>//body</arg>
-<doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.105505" elapsed="0.005460"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:28:59.125002" elapsed="2.986281"/>
-</kw>
-<kw name="Fill Registration Form">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.112483" elapsed="0.012336"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:02.125072" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.124927" elapsed="0.062217"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.187243" elapsed="0.007203"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:02.194661" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.194540" elapsed="0.023691"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.218327" elapsed="0.007292"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:02.225860" level="INFO">Typing text 'test@example.com' into text field '//input[@id='email']'.</msg>
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<arg>${email}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.225725" elapsed="0.023430"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.249251" elapsed="0.006663"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:02.256162" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<arg>${password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.256025" elapsed="0.024676"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.280798" elapsed="0.006455"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:02.287431" level="INFO">Typing text 'different-password' into text field '//input[@id='password-confirm']'.</msg>
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<arg>${confirm_password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.287326" elapsed="0.024592"/>
-</kw>
-<arg>${users.valid_user.name}</arg>
-<arg>${users.valid_user.email}</arg>
-<arg>${users.valid_user.password}</arg>
-<arg>different-password</arg>
-<status status="PASS" start="2025-10-08T17:29:02.111428" elapsed="0.200549"/>
-</kw>
-<kw name="Click Register Button">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.312182" elapsed="0.006501"/>
-</kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:02.318870" level="INFO">Clicking element '//button[@type='submit']'.</msg>
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.318769" elapsed="0.025548"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:29:02.312066" elapsed="0.032312"/>
-</kw>
-<kw name="Wait For Error Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:29:04.344761" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:29:02.344609" elapsed="2.000292"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:04.348929" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:29:04.345111" elapsed="0.003858"/>
+<for flavor="IN RANGE">
+<iter>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-10-20T22:04:08.100949" level="INFO">GET Request : url=http://127.0.0.1:8000/api/menu 
+ path_url=/api/menu 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-10-20T22:04:08.100990" level="INFO">GET Response : url=http://127.0.0.1:8000/api/menu 
+ status=404, reason=Not Found 
+ headers={'Host': '127.0.0.1:8000', 'Connection': 'close', 'X-Powered-By': 'PHP/8.4.11', 'Cache-Control': 'no-cache, private', 'date': 'Mon, 20 Oct 2025 12:34:08 GMT', 'Content-Type': 'text/html; charset=UTF-8', 'Access-Control-Allow-Origin': '*'} 
+ body=&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Not Found&lt;/title&gt;
+    &lt;link rel="shortcut icon" href="http://127.0.0.1:8000/vendor/igniter/images/favicon.svg" type="image/ico"&gt;
+    &lt;link rel="stylesheet" href="http://127.0.0.1:8000/vendor/igniter/css/static.css" type="text/css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;article&gt;
+    &lt;h1&gt;404&lt;/h1&gt;
+    &lt;p class="lead"&gt;Not Found&lt;/p&gt;
+&lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+ 
+ </msg>
+<msg time="2025-10-20T22:04:08.101052" level="FAIL">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</msg>
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/menu</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-10-20T22:04:08.078364" elapsed="0.022979">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</status>
 </kw>
 <kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:04.349266" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
+<arg>Request ${i}: Status ${response.status_code}</arg>
 <doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:04.349115" elapsed="0.000188"/>
+<status status="NOT RUN" start="2025-10-20T22:04:08.101421" elapsed="0.000011"/>
+</kw>
+<var name="${i}">0</var>
+<status status="FAIL" start="2025-10-20T22:04:08.078334" elapsed="0.023120">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</status>
+</iter>
+<var>${i}</var>
+<value>0</value>
+<value>10</value>
+<status status="FAIL" start="2025-10-20T22:04:08.078247" elapsed="0.023233">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</status>
+</for>
+<kw name="GET On Session" owner="RequestsLibrary">
+<var>${response}</var>
+<arg>tastyigniter</arg>
+<arg>/menu</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="NOT RUN" start="2025-10-20T22:04:08.101533" elapsed="0.000007"/>
 </kw>
 <kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:04.349451" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
+<arg>Final request status: ${response.status_code}</arg>
 <doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:04.349387" elapsed="0.000095"/>
+<status status="NOT RUN" start="2025-10-20T22:04:08.101569" elapsed="0.000006"/>
 </kw>
-<arg>Passwords do not match</arg>
-<status status="PASS" start="2025-10-08T17:29:02.344467" elapsed="2.005066"/>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-10-20T22:04:08.101718" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-10-20T22:04:08.101679" elapsed="0.000064"/>
 </kw>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-10-08T17:29:04.349678" elapsed="0.076437"/>
-</kw>
-<doc>Test registration with mismatched passwords</doc>
-<tag>negative</tag>
-<tag>registration</tag>
-<status status="PASS" start="2025-10-08T17:28:59.124810" elapsed="5.301358"/>
+<doc>Test API rate limiting</doc>
+<tag>api</tag>
+<tag>performance</tag>
+<status status="FAIL" start="2025-10-20T22:04:08.077981" elapsed="0.023776">HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/menu</status>
 </test>
-<test id="s1-t4" name="Registration With Empty Fields" line="57">
-<kw name="Open Browser And Navigate To Register Page" type="SETUP">
-<kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:04.426721" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
-<arg>${REGISTER_URL}</arg>
-<arg>${BROWSER}</arg>
-<doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-10-08T17:29:04.426622" elapsed="2.262587"/>
-</kw>
-<kw name="Maximize Browser Window" owner="SeleniumLibrary">
-<doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2025-10-08T17:29:06.689504" elapsed="0.389668"/>
-</kw>
-<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
-<arg>//body</arg>
-<doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2025-10-08T17:29:07.079304" elapsed="0.007449"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:29:04.426509" elapsed="2.660338"/>
-</kw>
-<kw name="Click Register Button">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:07.087354" elapsed="0.013952"/>
-</kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:07.101551" level="INFO">Clicking element '//button[@type='submit']'.</msg>
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:07.101426" elapsed="0.028370"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:29:07.087029" elapsed="0.042924"/>
-</kw>
-<kw name="Wait For Error Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:29:09.131740" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:29:07.130210" elapsed="2.001663"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:09.135953" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:29:09.132053" elapsed="0.003923"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:09.136159" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:09.136068" elapsed="0.000108"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:09.136246" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:09.136215" elapsed="0.000044"/>
-</kw>
-<arg>Name is required</arg>
-<status status="PASS" start="2025-10-08T17:29:07.130059" elapsed="2.006225"/>
-</kw>
-<kw name="Wait For Error Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:29:11.136967" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:29:09.136433" elapsed="2.000682"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:11.142214" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:29:11.137327" elapsed="0.004957"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:11.142682" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:11.142516" elapsed="0.000202"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:11.142851" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:11.142793" elapsed="0.000085"/>
-</kw>
-<arg>Email is required</arg>
-<status status="PASS" start="2025-10-08T17:29:09.136346" elapsed="2.006583"/>
-</kw>
-<kw name="Wait For Error Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:29:13.145350" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:29:11.143240" elapsed="2.002252"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:13.148649" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:29:13.145672" elapsed="0.003016"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:13.148960" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:13.148825" elapsed="0.000169"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:13.149142" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:13.149072" elapsed="0.000097"/>
-</kw>
-<arg>Password is required</arg>
-<status status="PASS" start="2025-10-08T17:29:11.143048" elapsed="2.006172"/>
-</kw>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-10-08T17:29:13.149357" elapsed="0.078732"/>
-</kw>
-<doc>Test registration with empty required fields</doc>
-<tag>negative</tag>
-<tag>registration</tag>
-<status status="PASS" start="2025-10-08T17:29:04.426324" elapsed="8.801819"/>
-</test>
-<test id="s1-t5" name="Registration With Existing Email" line="71">
-<kw name="Open Browser And Navigate To Register Page" type="SETUP">
-<kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:13.228719" level="INFO">Opening browser 'chrome' to base url 'http://localhost:8000/register'.</msg>
-<arg>${REGISTER_URL}</arg>
-<arg>${BROWSER}</arg>
-<doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-10-08T17:29:13.228610" elapsed="2.695742"/>
-</kw>
-<kw name="Maximize Browser Window" owner="SeleniumLibrary">
-<doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2025-10-08T17:29:15.924650" elapsed="0.369362"/>
-</kw>
-<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
-<arg>//body</arg>
-<doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.294141" elapsed="0.009673"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:29:13.228494" elapsed="3.075391"/>
-</kw>
-<kw name="Fill Registration Form">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.305611" elapsed="0.008950"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:16.314767" level="INFO">Typing text 'Test User' into text field '//input[@id='first-name']'.</msg>
-<arg>${REGISTER_FIRST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.314650" elapsed="0.065384"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.380180" elapsed="0.006879"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:16.387275" level="INFO">Typing text 'Test User' into text field '//input[@id='last-name']'.</msg>
-<arg>${REGISTER_LAST_NAME_INPUT}</arg>
-<arg>${name}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.387153" elapsed="0.023485"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.410733" elapsed="0.006405"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:16.417337" level="INFO">Typing text 'test@example.com' into text field '//input[@id='email']'.</msg>
-<arg>${REGISTER_EMAIL_INPUT}</arg>
-<arg>${email}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.417225" elapsed="0.023985"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.441334" elapsed="0.006584"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:16.448090" level="INFO">Typing text 'password123' into text field '//input[@id='password']'.</msg>
-<arg>${REGISTER_PASSWORD_INPUT}</arg>
-<arg>${password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.447989" elapsed="0.023694"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.471778" elapsed="0.007039"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:16.479037" level="INFO">Typing text 'password123' into text field '//input[@id='password-confirm']'.</msg>
-<arg>${REGISTER_CONFIRM_PASSWORD_INPUT}</arg>
-<arg>${confirm_password}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.478913" elapsed="0.023199"/>
-</kw>
-<arg>${users.valid_user.name}</arg>
-<arg>${users.valid_user.email}</arg>
-<arg>${users.valid_user.password}</arg>
-<arg>${users.valid_user.password}</arg>
-<status status="PASS" start="2025-10-08T17:29:16.304018" elapsed="0.198154"/>
-</kw>
-<kw name="Click Register Button">
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.502369" elapsed="0.007119"/>
-</kw>
-<kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:16.509714" level="INFO">Clicking element '//button[@type='submit']'.</msg>
-<arg>${REGISTER_BUTTON}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.509595" elapsed="0.023672"/>
-</kw>
-<status status="PASS" start="2025-10-08T17:29:16.502253" elapsed="0.031074"/>
-</kw>
-<kw name="Wait For Error Message">
-<kw name="Sleep" owner="BuiltIn">
-<msg time="2025-10-08T17:29:18.535561" level="INFO">Slept 2 seconds.</msg>
-<arg>2s</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<status status="PASS" start="2025-10-08T17:29:16.533545" elapsed="2.002177"/>
-</kw>
-<kw name="Get Location" owner="SeleniumLibrary">
-<msg time="2025-10-08T17:29:18.542082" level="INFO">${current_url} = http://localhost:8000/register</msg>
-<var>${current_url}</var>
-<doc>Returns the current browser window URL.</doc>
-<status status="PASS" start="2025-10-08T17:29:18.535952" elapsed="0.006180"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:18.542342" level="INFO">Current URL after form submission: http://localhost:8000/register</msg>
-<arg>Current URL after form submission: ${current_url}</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:18.542239" elapsed="0.000124"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2025-10-08T17:29:18.542434" level="INFO">Form submission completed</msg>
-<arg>Form submission completed</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2025-10-08T17:29:18.542402" elapsed="0.000045"/>
-</kw>
-<arg>Email already exists</arg>
-<status status="PASS" start="2025-10-08T17:29:16.533414" elapsed="2.009058"/>
-</kw>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-10-08T17:29:18.542543" elapsed="0.076109"/>
-</kw>
-<doc>Test registration with already existing email</doc>
-<tag>negative</tag>
-<tag>registration</tag>
-<status status="PASS" start="2025-10-08T17:29:13.228306" elapsed="5.390401"/>
-</test>
-<doc>User Registration Tests for TastyIgniter</doc>
-<status status="FAIL" start="2025-10-08T17:28:44.421059" elapsed="34.197964"/>
+<doc>API Testing for TastyIgniter</doc>
+<status status="FAIL" start="2025-10-20T22:04:07.155721" elapsed="0.946263"/>
 </suite>
 <statistics>
 <total>
-<stat pass="4" fail="1" skip="0">All Tests</stat>
+<stat pass="0" fail="9" skip="0">All Tests</stat>
 </total>
 <tag>
-<stat pass="4" fail="0" skip="0">negative</stat>
-<stat pass="0" fail="1" skip="0">positive</stat>
-<stat pass="4" fail="1" skip="0">registration</stat>
+<stat pass="0" fail="1" skip="0">admin</stat>
+<stat pass="0" fail="9" skip="0">api</stat>
+<stat pass="0" fail="1" skip="0">login</stat>
+<stat pass="0" fail="1" skip="0">menu</stat>
+<stat pass="0" fail="1" skip="0">negative</stat>
+<stat pass="0" fail="3" skip="0">order</stat>
+<stat pass="0" fail="1" skip="0">orders</stat>
+<stat pass="0" fail="1" skip="0">performance</stat>
+<stat pass="0" fail="1" skip="0">registration</stat>
 </tag>
 <suite>
-<stat name="01 User Registration" id="s1" pass="4" fail="1" skip="0">01 User Registration</stat>
+<stat name="05 Api Testing" id="s1" pass="0" fail="9" skip="0">05 Api Testing</stat>
 </suite>
 </statistics>
 <errors>
+<msg time="2025-10-20T22:04:07.840091" level="ERROR">Error in file '/Users/tharakasenevirathne/Desktop/TastyIgniter/testing/robot-automation-test/tests/05_api_testing.robot' on line 5: Importing library 'JSON' failed: ModuleNotFoundError: No module named 'JSON'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /Users/tharakasenevirathne/Desktop/TastyIgniter/testing/robot-automation-test/rf-venv/bin
+  /opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python313.zip
+  /opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13
+  /opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/lib-dynload
+  /Users/tharakasenevirathne/Desktop/TastyIgniter/testing/robot-automation-test/rf-venv/lib/python3.13/site-packages</msg>
+<msg time="2025-10-20T22:04:07.842648" level="WARN">Imported library '/Users/tharakasenevirathne/Desktop/TastyIgniter/testing/robot-automation-test/libraries/common_keywords.py' contains no keywords.</msg>
 </errors>
 </robot>
